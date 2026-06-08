@@ -1,0 +1,23 @@
+Jordan Lee
+Backend Developer
+
+Jordan is a fictional backend developer with 4 years of experience building Python services for software platforms.
+
+Skills:
+- Python
+- REST APIs
+- SQL
+- pytest
+- FastAPI
+- Docker
+
+Experience:
+- Built API services for a B2B SaaS reporting platform.
+- Improved test coverage for backend release workflows.
+- Integrated third-party data services and internal analytics jobs.
+
+Education:
+- B.S. Computer Science
+
+Projects:
+- FastAPI inventory service using PostgreSQL and Docker.

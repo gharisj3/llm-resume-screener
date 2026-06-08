@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-resume-screener"
+version = "0.1.0"
+description = "Human-assistive resume screening CLI with optional Claude structured extraction."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "gharisj3" }]
+dependencies = [
+  "anthropic",
+  "pydantic",
+  "python-dotenv",
+  "tenacity",
+  "pypdf",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+resume-screener = "resume_screener.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

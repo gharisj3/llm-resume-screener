@@ -1,0 +1,59 @@
+{
+  "job_profile": {
+    "role_title": "Python Backend Developer",
+    "required_skills": ["Python", "REST APIs", "SQL", "Testing"],
+    "preferred_skills": ["Docker", "AWS", "FastAPI"],
+    "responsibilities": [
+      "Build and maintain backend services.",
+      "Write automated tests.",
+      "Collaborate with product and data teams."
+    ],
+    "min_years_experience": 3,
+    "education_requirements": ["Computer Science or equivalent experience"],
+    "certifications": ["AWS Certified Developer"],
+    "domain_keywords": ["SaaS", "API integrations"]
+  },
+  "resume_profile": {
+    "candidate_name": "Jordan Lee",
+    "headline": "Backend developer focused on Python services",
+    "skills": ["Python", "REST APIs", "SQL", "pytest", "Docker", "FastAPI"],
+    "years_experience": 4,
+    "work_history_summary": [
+      "Built internal APIs and reporting services for a B2B software platform.",
+      "Improved test coverage and release reliability."
+    ],
+    "education": ["B.S. Computer Science"],
+    "certifications": [],
+    "projects": ["FastAPI inventory service with PostgreSQL and Docker"],
+    "domain_experience": ["SaaS", "API integrations"]
+  },
+  "candidate_score": {
+    "overall_score": 72.14,
+    "score_tier": "strong",
+    "must_have_score": 75.0,
+    "preferred_skill_score": 66.67,
+    "experience_score": 100.0,
+    "domain_score": 100.0,
+    "education_score": 0.0,
+    "certification_score": 0.0,
+    "project_score": 42.86,
+    "matched_required_skills": ["Python", "REST APIs", "SQL"],
+    "missing_required_skills": ["Testing"],
+    "matched_preferred_skills": ["Docker", "FastAPI"],
+    "strengths": [
+      "Matches required skills: Python, REST APIs, SQL.",
+      "Meets or exceeds the stated experience requirement.",
+      "Shows relevant domain exposure: SaaS, API integrations."
+    ],
+    "gaps": [
+      "Missing required skills: Testing.",
+      "Education requirements not clearly evidenced: Computer Science or equivalent experience.",
+      "Certifications not clearly evidenced: AWS Certified Developer."
+    ],
+    "risk_flags": ["One or more job-relevant must-have skills are not evidenced."],
+    "recommendation": "review_gaps_before_interview",
+    "summary": "Technical fit estimate for Jordan Lee against Python Backend Developer: 72.14/100. Human review is required before any hiring action."
+  },
+  "generated_at": "2026-06-08T00:00:00Z",
+  "scoring_version": "v1"
+}

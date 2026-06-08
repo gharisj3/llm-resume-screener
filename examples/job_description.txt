@@ -1,0 +1,32 @@
+Python Backend Developer
+
+We are looking for a Python Backend Developer to build reliable API services for a SaaS analytics platform. The role focuses on backend services, integrations, testing, and maintainable deployment practices.
+
+Required skills:
+- Python
+- REST APIs
+- SQL
+- Testing
+
+Preferred skills:
+- FastAPI
+- Docker
+- AWS
+
+Responsibilities:
+- Build and maintain backend services for customer-facing workflows.
+- Design REST API endpoints and integrations with third-party systems.
+- Write automated tests and participate in code review.
+- Collaborate with product and data teams to improve platform reliability.
+
+Experience:
+- 3+ years of backend software development experience.
+
+Education and certifications:
+- Computer Science degree or equivalent professional experience.
+- AWS Certified Developer is helpful but not required.
+
+Domain keywords:
+- SaaS
+- API integrations
+- analytics

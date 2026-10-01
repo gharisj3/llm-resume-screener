@@ -6,7 +6,6 @@ from .errors import ScoringError
 from .schemas import CandidateScore, JobDescriptionProfile, ResumeProfile
 from .utils import normalize_token
 
-
 WEIGHTS = {
     "required": 0.40,
     "preferred": 0.15,
@@ -20,7 +19,9 @@ WEIGHTS = {
 
 def _contains_skill(needle: str, haystack: list[str]) -> bool:
     n = normalize_token(needle)
-    return any(n and (n == normalize_token(item) or n in normalize_token(item)) for item in haystack)
+    return any(
+        n and (n == normalize_token(item) or n in normalize_token(item)) for item in haystack
+    )
 
 
 def _match_items(required: list[str], available: list[str]) -> tuple[list[str], list[str]]:
@@ -57,8 +58,12 @@ def score_candidate(job: JobDescriptionProfile, resume: ResumeProfile) -> Candid
     try:
         matched_required, missing_required = _match_items(job.required_skills, resume.skills)
         matched_preferred, _ = _match_items(job.preferred_skills, resume.skills)
-        matched_domain, missing_domain = _match_items(job.domain_keywords, resume.domain_experience + resume.projects)
-        matched_education, missing_education = _match_items(job.education_requirements, resume.education)
+        matched_domain, missing_domain = _match_items(
+            job.domain_keywords, resume.domain_experience + resume.projects
+        )
+        matched_education, missing_education = _match_items(
+            job.education_requirements, resume.education
+        )
         matched_certs, missing_certs = _match_items(job.certifications, resume.certifications)
 
         required_score = _ratio_score(len(matched_required), len(job.required_skills))
@@ -70,10 +75,16 @@ def score_candidate(job: JobDescriptionProfile, resume: ResumeProfile) -> Candid
         if job.min_years_experience <= 0:
             experience_score = 100.0
         else:
-            experience_score = round(min(resume.years_experience / job.min_years_experience, 1.0) * 100, 2)
+            experience_score = round(
+                min(resume.years_experience / job.min_years_experience, 1.0) * 100, 2
+            )
 
         project_pool = " ".join(resume.projects)
-        project_matches = sum(1 for skill in job.required_skills + job.preferred_skills if _contains_skill(skill, [project_pool]))
+        project_matches = sum(
+            1
+            for skill in job.required_skills + job.preferred_skills
+            if _contains_skill(skill, [project_pool])
+        )
         project_total = len(job.required_skills + job.preferred_skills)
         project_score = _ratio_score(project_matches, project_total)
 
@@ -100,11 +111,15 @@ def score_candidate(job: JobDescriptionProfile, resume: ResumeProfile) -> Candid
         if missing_required:
             gaps.append(f"Missing required skills: {', '.join(missing_required)}.")
         if resume.years_experience < job.min_years_experience:
-            gaps.append(f"Experience is below the stated minimum of {job.min_years_experience} years.")
+            gaps.append(
+                f"Experience is below the stated minimum of {job.min_years_experience} years."
+            )
         if missing_domain:
             gaps.append(f"Domain keywords not clearly evidenced: {', '.join(missing_domain)}.")
         if missing_education:
-            gaps.append(f"Education requirements not clearly evidenced: {', '.join(missing_education)}.")
+            gaps.append(
+                f"Education requirements not clearly evidenced: {', '.join(missing_education)}."
+            )
         if missing_certs:
             gaps.append(f"Certifications not clearly evidenced: {', '.join(missing_certs)}.")
 

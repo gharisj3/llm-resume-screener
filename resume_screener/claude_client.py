@@ -14,7 +14,6 @@ from .errors import ClaudeExtractionError, ValidationFailure
 from .schemas import JobDescriptionProfile, ResumeProfile
 from .utils import extract_json_object
 
-
 T = TypeVar("T", bound=BaseModel)
 MAX_CORRECTION_ATTEMPTS = 2
 
@@ -62,7 +61,9 @@ class ClaudeExtractor:
             ),
             messages=[{"role": "user", "content": prompt}],
         )
-        text_parts = [block.text for block in response.content if getattr(block, "type", "") == "text"]
+        text_parts = [
+            block.text for block in response.content if getattr(block, "type", "") == "text"
+        ]
         return "\n".join(text_parts).strip()
 
     def _extract(self, text: str, schema_hint: dict, model_type: type[T], label: str) -> T:
@@ -75,12 +76,15 @@ class ClaudeExtractor:
         )
 
         last_error = ""
+        raw = ""
         for attempt in range(MAX_CORRECTION_ATTEMPTS + 1):
-            raw = self._message(prompt if attempt == 0 else self._correction_prompt(raw, last_error, schema_hint))
+            raw = self._message(
+                prompt if attempt == 0 else self._correction_prompt(raw, last_error, schema_hint)
+            )
             try:
                 data = extract_json_object(raw)
                 return model_type.model_validate(data)
-            except (ValueError, json.JSONDecodeError, ValidationError) as exc:
+            except (TypeError, ValueError, json.JSONDecodeError, ValidationError) as exc:
                 last_error = str(exc)
         raise ValidationFailure(f"Claude returned invalid {label} JSON after correction attempts.")
 

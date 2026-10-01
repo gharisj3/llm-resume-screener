@@ -8,7 +8,10 @@ from resume_screener.jd_parser import detect_years_experience, load_job_descript
 
 def test_load_job_description(tmp_path: Path) -> None:
     path = tmp_path / "job.txt"
-    path.write_text("Python backend developer role with REST APIs, SQL, testing, and 3+ years of experience.", encoding="utf-8")
+    path.write_text(
+        "Python backend developer role with REST APIs, SQL, testing, and 3+ years of experience.",
+        encoding="utf-8",
+    )
 
     assert "Python backend" in load_job_description(path)
 

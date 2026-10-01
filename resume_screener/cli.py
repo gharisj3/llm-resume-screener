@@ -16,20 +16,30 @@ from .scorer import score_candidate
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="resume-screener", description="Human-assistive resume screening CLI.")
+    parser = argparse.ArgumentParser(
+        prog="resume-screener", description="Human-assistive resume screening CLI."
+    )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    screen = subparsers.add_parser("screen", help="Generate a JSON and/or Markdown screening report.")
+    screen = subparsers.add_parser(
+        "screen", help="Generate a JSON and/or Markdown screening report."
+    )
     screen.add_argument("--job", required=True, help="Path to job description text file.")
     screen.add_argument("--resume", required=True, help="Path to resume PDF file.")
     screen.add_argument("--output", help="Write JSON report to this path.")
     screen.add_argument("--markdown", help="Write Markdown report to this path.")
-    screen.add_argument("--dry-run", action="store_true", help="Use bundled sample structured data; no API call.")
+    screen.add_argument(
+        "--dry-run", action="store_true", help="Use bundled sample structured data; no API call."
+    )
 
-    validate = subparsers.add_parser("validate-jd", help="Validate and normalize a job description text file.")
+    validate = subparsers.add_parser(
+        "validate-jd", help="Validate and normalize a job description text file."
+    )
     validate.add_argument("--job", required=True)
 
-    extract = subparsers.add_parser("extract-resume", help="Extract readable text from a resume PDF.")
+    extract = subparsers.add_parser(
+        "extract-resume", help="Extract readable text from a resume PDF."
+    )
     extract.add_argument("--resume", required=True)
 
     return parser

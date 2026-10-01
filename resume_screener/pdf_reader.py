@@ -33,5 +33,7 @@ def extract_text_from_pdf(path: str | Path) -> str:
 
     text = clean_text("\n".join(pages))
     if not text:
-        raise ResumeReadError("No readable text was extracted. Scanned PDFs require OCR, which is not included.")
+        raise ResumeReadError(
+            "No readable text was extracted. Scanned PDFs require OCR, which is not included."
+        )
     return text

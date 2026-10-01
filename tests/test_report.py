@@ -1,7 +1,7 @@
+from resume_screener.claude_client import sample_job_profile, sample_resume_profile
 from resume_screener.report import report_to_json, report_to_markdown
 from resume_screener.schemas import ScreeningReport
 from resume_screener.scorer import score_candidate
-from resume_screener.claude_client import sample_job_profile, sample_resume_profile
 
 
 def test_report_generation_contains_human_review_note() -> None:

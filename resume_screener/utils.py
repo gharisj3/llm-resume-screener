@@ -35,7 +35,7 @@ def extract_json_object(text: str) -> dict[str, Any]:
             raise
         value = json.loads(text[start : end + 1])
     if not isinstance(value, dict):
-        raise ValueError("Expected a JSON object.")
+        raise TypeError("Expected a JSON object.")
     return value
 
 

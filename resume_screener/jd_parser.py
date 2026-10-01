@@ -8,7 +8,6 @@ from pathlib import Path
 from .errors import JobDescriptionError
 from .utils import clean_text
 
-
 MIN_JD_LENGTH = 80
 
 

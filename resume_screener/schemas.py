@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
@@ -71,5 +71,5 @@ class ScreeningReport(StrictBaseModel):
     job_profile: JobDescriptionProfile
     resume_profile: ResumeProfile
     candidate_score: CandidateScore
-    generated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    generated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     scoring_version: str = "v1"

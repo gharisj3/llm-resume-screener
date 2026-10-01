@@ -1,0 +1,47 @@
+{
+  "job": {
+    "role_title": "Python Backend Engineer",
+    "required_skills": ["Python", "REST APIs", "SQL", "pytest"],
+    "preferred_skills": ["Docker", "FastAPI"],
+    "responsibilities": ["Build backend services", "Maintain automated tests"],
+    "min_years_experience": 3,
+    "education_requirements": ["Computer Science or equivalent experience"],
+    "certifications": [],
+    "domain_keywords": ["SaaS", "API integrations"]
+  },
+  "candidates": [
+    {
+      "candidate_name": "Jordan Lee",
+      "headline": "Backend developer",
+      "skills": ["Python", "REST APIs", "SQL", "pytest", "Docker", "FastAPI"],
+      "years_experience": 4,
+      "work_history_summary": ["Built Python APIs for a synthetic B2B SaaS product", "Added pytest coverage to API integrations"],
+      "education": ["B.S. Computer Science"],
+      "certifications": [],
+      "projects": ["FastAPI service for a fictional inventory dataset"],
+      "domain_experience": ["SaaS", "API integrations"]
+    },
+    {
+      "candidate_name": "Casey Morgan",
+      "headline": "Software engineer",
+      "skills": ["Python", "REST APIs", "SQL"],
+      "years_experience": 3,
+      "work_history_summary": ["Maintained Python REST endpoints and SQL reports for a fictional nonprofit"],
+      "education": ["Computer Science coursework"],
+      "certifications": [],
+      "projects": ["REST API sample project"],
+      "domain_experience": ["API integrations"]
+    },
+    {
+      "candidate_name": "Riley Chen",
+      "headline": "Junior application developer",
+      "skills": ["JavaScript", "HTML", "CSS"],
+      "years_experience": 1,
+      "work_history_summary": ["Built static web pages for fictional sample clients"],
+      "education": ["Web development certificate"],
+      "certifications": [],
+      "projects": ["Portfolio website"],
+      "domain_experience": []
+    }
+  ]
+}

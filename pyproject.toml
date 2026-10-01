@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,19 +7,19 @@ name = "llm-resume-screener"
 version = "0.1.0"
 description = "Human-assistive resume screening CLI with optional Claude structured extraction."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "gharisj3" }]
 dependencies = [
-  "anthropic",
-  "pydantic",
-  "python-dotenv",
-  "tenacity",
-  "pypdf",
+  "anthropic==1.11.0",
+  "pydantic==2.13.5",
+  "python-dotenv==1.2.4",
+  "tenacity==9.1.4",
+  "pypdf==6.16.2",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest==9.1.1", "ruff==0.16.9"]
 
 [project.scripts]
 resume-screener = "resume_screener.cli:main"
@@ -27,3 +27,7 @@ resume-screener = "resume_screener.cli:main"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

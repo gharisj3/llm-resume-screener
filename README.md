@@ -1,154 +1,88 @@
-# llm-resume-screener
+# Resume Screener
 
-`llm-resume-screener` is a lightweight Python command-line tool for producing structured, human-reviewable resume screening reports. It accepts a job description text file and a PDF resume, optionally uses Claude for structured extraction, validates the result with Pydantic, and generates JSON or Markdown output.
+Evidence-linked technical screening reports against a job description, using one explicit rubric for every candidate.
 
-The project is designed as a human-assistive technical fit estimator. It must not be used as the sole basis for hiring decisions.
+[![CI](https://github.com/gharisj3/llm-resume-screener/actions/workflows/ci.yml/badge.svg)](https://github.com/gharisj3/llm-resume-screener/actions/workflows/ci.yml)
 
-## Who This Is For
+## Why this exists
 
-- Recruiters and hiring teams who need a transparent first-pass technical fit summary.
-- Engineering managers who want consistent job-relevant review notes.
-- Developers studying small CLI-based AI workflow architecture.
+Hiring teams need a consistent way to compare job-relevant evidence across application batches. This CLI extracts structured facts, applies a deterministic rubric, and returns review notes that a person can inspect. It does not make hiring decisions.
 
-## Features
+This is a public reimplementation of patterns I've used in production client work. Client code and data are not included.
 
-- Pure Python CLI with no frontend and no database.
-- PDF text extraction with `pypdf`.
-- Job description loading and validation.
-- Optional Anthropic Claude structured extraction.
-- Pydantic models for job, resume, score, and report data.
-- Explainable scoring model with weighted categories.
-- JSON and Markdown report generation.
-- Dry-run mode that does not require an API key.
-- Tests that do not call external AI services.
+## Architecture
 
-## Architecture Overview
-
-```text
-Job Description File
-  -> JD Parser
-  -> Claude Structured Extraction
-PDF Resume
-  -> Resume Text Extractor
-  -> Claude Structured Extraction
-Structured Data
-  -> Pydantic Validation
-  -> Scoring Engine
-  -> JSON / Markdown Report
+```mermaid
+flowchart LR
+    JD[Job description] --> E[Structured profile]
+    CV[CV text or PDF] --> E
+    E --> V[Pydantic validation]
+    V --> R[Deterministic rubric]
+    R --> O[Ranked JSON or Markdown]
+    F[Recorded synthetic profiles] --> R
+    K[Optional Anthropic API] -. extraction .-> E
 ```
 
-## Repository Structure
+- `resume_screener/`: extraction, schemas, rubric, report generation, and CLI.
+- `fixtures/batch_screen.json`: three synthetic CV profiles and one job profile for an offline batch.
+- `scripts/demo_batch.py`: ranks fixture profiles without API calls.
 
-```text
-resume_screener/      Core Python package
-examples/             Sample job, fictional resume text, and reports
-tests/                Unit and CLI tests
-docs/                 Architecture, scoring, ethical use, troubleshooting
-```
+## Guardrails and security model
 
-## Setup
+The model can extract job-related skills, experience, and evidence from supplied text. It cannot assign a final hiring outcome: deterministic Python calculates rubric scores and a human reviews the report. The rubric does not use protected attributes. API keys are read from the environment, and tests do not call external services. Reports should be treated as sensitive applicant data when real CVs are used.
 
-```bash
+## Quickstart
+
+```sh
 python -m venv .venv
-source .venv/Scripts/activate
-pip install -r requirements.txt
+# Linux/macOS: . .venv/bin/activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+make setup
+make test
+make demo
 ```
 
-On PowerShell:
+For live extraction, set `ANTHROPIC_API_KEY` and run:
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+```sh
+resume-screener screen --job examples/job_description.txt --resume path/to/resume.pdf --output report.json --markdown report.md
 ```
 
-## Environment Variables
+## Demo
 
-Copy `.env.example` to `.env` and set values as needed:
+`make demo` uses the recorded synthetic fixture and makes no network request.
 
 ```text
-ANTHROPIC_API_KEY=your_anthropic_api_key_here
-ANTHROPIC_MODEL=claude-3-5-haiku-latest
-SCORING_VERSION=v1
-LOG_LEVEL=INFO
-DEFAULT_OUTPUT_FORMAT=json
+Fixture mode: using synthetic CV profiles; no model or network call.
+{
+  "job": "Python Backend Engineer",
+  "ranked_candidates": [
+    {"candidate": "Jordan Lee", "score": 90.83, "matched_evidence": ["Python", "REST APIs", "SQL", "pytest"]},
+    {"candidate": "Casey Morgan", "score": 60.0, "matched_evidence": ["Python", "REST APIs", "SQL"]},
+    {"candidate": "Riley Chen", "score": 11.67, "matched_evidence": []}
+  ]
+}
 ```
 
-`ANTHROPIC_API_KEY` is only required for live Claude extraction. Dry-run mode works locally without a key.
+Scores and ordering come from the checked-in rubric and fixture data; they are not hiring recommendations.
 
-## CLI Usage
+## Evaluation and testing
 
-```bash
-python -m resume_screener.cli screen --job examples/job_description.txt --resume path/to/resume.pdf --output report.json
-python -m resume_screener.cli screen --job examples/job_description.txt --resume path/to/resume.pdf --markdown report.md
-python -m resume_screener.cli screen --job examples/job_description.txt --resume path/to/resume.pdf --dry-run
-python -m resume_screener.cli validate-jd --job examples/job_description.txt
-python -m resume_screener.cli extract-resume --resume path/to/resume.pdf
-```
+Run `make test` for the pytest suite. Unit tests cover schema validation, parsing, scoring, reporting, PDF extraction, and CLI behavior. The fixture batch uses the same deterministic scorer for all candidates. The local suite passes 14 tests. `ruff check .` and `ruff format --check .` pass after formatting.
 
-## Output
+## Design decisions and trade-offs
 
-JSON reports include:
+- A deterministic rubric makes batch scoring repeatable and inspectable.
+- Pydantic rejects malformed extraction before scoring.
+- Anthropic is an optional extraction adapter; fixture mode needs no provider account.
+- PDF support is kept at the CLI boundary so the scoring engine accepts structured profiles.
 
-- Structured job profile
-- Structured resume profile
-- Overall score and tier
-- Score breakdown
-- Matched and missing skills
-- Strengths, gaps, and job-relevant risk flags
-- Human review reminder
+## Production notes
 
-Markdown reports include the same information in a review-friendly format. See `examples/sample_output.json` and `examples/sample_report.md`.
+A deployed service would need authenticated access, encryption and retention rules for applicant data, rate limits, request-level audit records, cost controls, and monitoring. Hiring use requires human review and jurisdiction-specific policy review.
 
-## Scoring Methodology
+## Author
 
-The default scoring model is intentionally simple and auditable:
+Muhammad Gharis Javed — AI Engineer / AI Architect · github.com/gharisj3 · linkedin.com/in/muhammadgharis-javed
 
-- Required skills match: 40%
-- Preferred skills match: 15%
-- Experience match: 20%
-- Domain relevance: 10%
-- Education alignment: 5%
-- Certifications: 5%
-- Project relevance: 5%
 
-Scores are technical fit estimates only. They are not hiring decisions and should be reviewed by a human.
-
-## Claude API Notes
-
-Claude is used only for structured extraction from resume and job description text. The API key is loaded from `ANTHROPIC_API_KEY`; no credentials are hardcoded. The client uses retries with exponential backoff and attempts to correct invalid JSON responses before failing with a clean error.
-
-Tests mock or avoid the Claude client and do not call the real API.
-
-## Ethical Use
-
-Human review is required. This tool should not be used as the sole basis for hiring decisions, automated rejection, or ranking candidates without review.
-
-Do not score or infer protected attributes such as age, gender, religion, ethnicity, nationality, marital status, disability, political views, or health status. Users are responsible for validating scoring criteria for fairness, job relevance, and compliance with applicable laws.
-
-## Testing
-
-```bash
-pytest
-```
-
-## GitHub Push Commands
-
-```bash
-git init
-git add .
-git commit -m "initial commit"
-git branch -M main
-git remote add origin https://github.com/gharisj3/llm-resume-screener.git
-git push -u origin main
-```
-
-If GitHub CLI is authenticated:
-
-```bash
-gh repo create gharisj3/llm-resume-screener --public --source=. --remote=origin --push
-```
-
-## License
-
-MIT License. Do not commit real resumes, private candidate data, or API keys.

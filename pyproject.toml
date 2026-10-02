@@ -24,9 +24,13 @@ dev = ["pytest==9.1.1", "ruff==0.16.9"]
 [project.scripts]
 resume-screener = "resume_screener.cli:main"
 
+[tool.setuptools.packages.find]
+include = ["resume_screener*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = ["-p", "no:cacheprovider", "--basetemp=.pytest-local"]
 
 [tool.ruff]
 line-length = 100

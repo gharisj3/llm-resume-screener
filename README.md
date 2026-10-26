@@ -1,14 +1,15 @@
 # Resume Screener
 
-Evidence-linked technical screening reports against a job description, using one explicit rubric for every candidate.
+**Status: reference CLI.** An Anthropic extraction adapter, deterministic scorer and JSON/Markdown reports are implemented. The offline demo uses synthetic profiles; it does not run a model. Matches refer to extracted fields, not page/line/span citations in the original CV. Live extraction accuracy and production hiring outcomes have not been established by the fixture tests.
 
-[![CI](https://github.com/gharisj3/llm-resume-screener/actions/workflows/ci.yml/badge.svg)](https://github.com/gharisj3/llm-resume-screener/actions/workflows/ci.yml)
+Technical screening reports with matches to extracted profile fields against a job description, using one explicit rubric for every candidate.
+
 
 ## Why this exists
 
 Hiring teams need a consistent way to compare job-relevant evidence across application batches. This CLI extracts structured facts, applies a deterministic rubric, and returns review notes that a person can inspect. It does not make hiring decisions.
 
-This is a public reimplementation of patterns I've used in production client work. Client code and data are not included.
+This public reference implementation uses synthetic examples. It demonstrates the patterns in this repository; it does not establish production client usage.
 
 ## Architecture
 
@@ -68,7 +69,7 @@ Scores and ordering come from the checked-in rubric and fixture data; they are n
 
 ## Evaluation and testing
 
-Run `make test` for the pytest suite. Unit tests cover schema validation, parsing, scoring, reporting, PDF extraction, and CLI behavior. The fixture batch uses the same deterministic scorer for all candidates. The local suite passes 14 tests. `ruff check .` and `ruff format --check .` pass after formatting.
+Run `make test` for the pytest suite. Unit tests cover schema validation, parsing, scoring, reporting, PDF extraction, and CLI behavior. The fixture batch uses the same deterministic scorer for all candidates. Run `python -m pytest` to verify the suite locally. `ruff check .` and `ruff format --check .` pass after formatting.
 
 ## Design decisions and trade-offs
 
@@ -83,6 +84,6 @@ A deployed service would need authenticated access, encryption and retention rul
 
 ## Author
 
-Muhammad Gharis Javed — AI Engineer / AI Architect · github.com/gharisj3 · linkedin.com/in/muhammadgharis-javed
+Muhammad Gharis Javed â€” AI Engineer / AI Architect Â· github.com/gharisj3 Â· linkedin.com/in/muhammadgharis-javed
 
 
